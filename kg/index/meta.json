@@ -1,0 +1,40 @@
+{
+ "title": "반지도학습 — 라벨 4마리로 물고기 91마리 가르기",
+ "number": "1편",
+ "series": "반지도학습 물고기 연구실",
+ "about": [
+  "lab:topic/supervised-learning",
+  "lab:topic/unsupervised-learning",
+  "lab:method/self-training",
+  "lab:method/label-propagation"
+ ],
+ "basedOn": [
+  "chapelle2006semi",
+  "zhu2002learning",
+  "lee2013pseudo"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-23",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/semi_supervised_fish_lab/index.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 반지도학습 — 라벨 4마리로 물고기 91마리 가르기. 반지도학습 물고기 연구실, v1.0."
+}

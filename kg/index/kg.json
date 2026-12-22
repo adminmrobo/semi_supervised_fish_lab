@@ -1,0 +1,1298 @@
+{
+ "version": "1.0",
+ "page": "index",
+ "nodes": [
+  {
+   "id": "lab:concept/semi-supervised-learning",
+   "type": "Concept",
+   "label": {
+    "ko": "반지도학습",
+    "en": "semi-supervised learning"
+   },
+   "page": "index",
+   "anchor": "#three",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "라벨 있는 데이터 조금과 라벨 없는 데이터 많이를 함께 써서 배우는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/label",
+   "type": "Term",
+   "label": {
+    "ko": "라벨",
+    "en": "label"
+   },
+   "page": "index",
+   "anchor": "#three",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "데이터에 붙인 정답. 여기서는 물고기 종 이름."
+   }
+  },
+  {
+   "id": "lab:concept/baseline",
+   "type": "Concept",
+   "label": {
+    "ko": "기준선",
+    "en": "baseline"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "라벨 있는 데이터만으로 낸 점수. 새 방법이 나아졌는지 비교하는 출발점."
+   }
+  },
+  {
+   "id": "lab:method/one-nn",
+   "type": "Method",
+   "label": {
+    "ko": "가장 가까운 한 마리 따라가기(1-NN)",
+    "en": "1-nearest neighbor"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "라벨 물고기 중 가장 가까운 한 마리의 종을 따른다."
+   }
+  },
+  {
+   "id": "lab:concept/standardized-distance",
+   "type": "Concept",
+   "label": {
+    "ko": "퍼진 폭으로 나눈 거리",
+    "en": "standardized distance"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "각 값을 표준편차로 나눈 뒤 피타고라스로 잰 거리."
+   }
+  },
+  {
+   "id": "lab:concept/pseudo-label",
+   "type": "Concept",
+   "label": {
+    "ko": "가짜 라벨",
+    "en": "pseudo-label"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "사람이 아니라 모델이 예측해서 붙인 임시 라벨."
+   }
+  },
+  {
+   "id": "lab:concept/confidence",
+   "type": "Concept",
+   "label": {
+    "ko": "확신도",
+    "en": "confidence"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "1 − d1 ÷ d2. 가장 가까운 라벨까지 거리와 다른 종 라벨까지 거리의 비율."
+   }
+  },
+  {
+   "id": "lab:method/self-training",
+   "type": "Method",
+   "label": {
+    "ko": "자기 학습",
+    "en": "self-training"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "확신도가 문턱 이상인 예측만 가짜 라벨로 붙이고 다시 예측하기를 반복."
+   }
+  },
+  {
+   "id": "lab:concept/confidence-threshold",
+   "type": "Concept",
+   "label": {
+    "ko": "확신 문턱",
+    "en": "confidence threshold"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "가짜 라벨을 붙일 최소 확신도."
+   }
+  },
+  {
+   "id": "lab:method/label-propagation",
+   "type": "Method",
+   "label": {
+    "ko": "이웃 따라 퍼뜨리기",
+    "en": "label propagation"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "라벨 있는 물고기에 가장 가까운 라벨 없는 물고기부터 한 마리씩 라벨을 넘긴다."
+   }
+  },
+  {
+   "id": "lab:concept/cluster-assumption",
+   "type": "Concept",
+   "label": {
+    "ko": "무리 가정",
+    "en": "cluster assumption"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "가까운 데이터는 같은 종(같은 무리)이라는 가정."
+   }
+  },
+  {
+   "id": "lab:limitation/confirmation-bias",
+   "type": "Limitation",
+   "label": {
+    "ko": "틀린 답을 다시 외우기",
+    "en": "confirmation bias"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "예측을 전부 가짜 라벨로 붙이면 모델이 자기 답을 다시 배울 뿐이다."
+   }
+  },
+  {
+   "id": "lab:limitation/threshold-stall",
+   "type": "Limitation",
+   "label": {
+    "ko": "문턱이 높으면 멈춤",
+    "en": "threshold stall"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:limitation/overlap",
+   "type": "Limitation",
+   "label": {
+    "ko": "종이 겹치면 틀린 라벨이 퍼짐",
+    "en": "class overlap"
+   },
+   "page": "index",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:limitation/seed-error",
+   "type": "Limitation",
+   "label": {
+    "ko": "처음 라벨이 틀리면 무리 전체가 틀림",
+    "en": "seed label error"
+   },
+   "page": "index",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/bird-photos",
+   "type": "Analogy",
+   "label": {
+    "ko": "사진 4장으로 새 구별하기 ↔ 라벨 4마리 1-NN",
+    "en": "four bird photos"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/paint",
+   "type": "Analogy",
+   "label": {
+    "ko": "물감 방울 번지기 ↔ 라벨 퍼뜨리기",
+    "en": "paint drops"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:analogy/rumor",
+   "type": "Analogy",
+   "label": {
+    "ko": "잘못된 소문 ↔ 틀린 처음 라벨",
+    "en": "rumor"
+   },
+   "page": "index",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:claim/baseline-84",
+   "type": "Claim",
+   "label": {
+    "ko": "라벨 4마리 1-NN은 시험 31마리 중 26마리(84%)를 맞힌다(이 페이지 나눔)",
+    "en": "4 labels give 84%"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "cover1967nearest",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/spread-97",
+   "type": "Claim",
+   "label": {
+    "ko": "네 종에서 라벨 퍼뜨리기는 300번 평균 85%를 97%로 올린다(이 페이지 모형)",
+    "en": "propagation lifts 85% to 97%"
+   },
+   "page": "index",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "zhu2002learning",
+     "loc": ""
+    },
+    {
+     "ref": "zhou2004learning",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/overlap-small-gain",
+   "type": "Claim",
+   "label": {
+    "ko": "종이 겹치는 다섯 종에서는 70%에서 72%로 조금만 오른다(이 페이지 모형)",
+    "en": "small gain under overlap"
+   },
+   "page": "index",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "oliver2018realistic",
+     "loc": ""
+    },
+    {
+     "ref": "chapelle2006semi",
+     "loc": ""
+    },
+    {
+     "ref": "zhu2009introduction",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/pseudo-label-method",
+   "type": "Claim",
+   "label": {
+    "ko": "가짜 라벨로 다시 학습하는 방법은 단어 뜻 구분과 신경망 분류에서 쓰였다",
+    "en": "pseudo-labeling history"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "yarowsky1995unsupervised",
+     "loc": ""
+    },
+    {
+     "ref": "lee2013pseudo",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:metric/test-accuracy",
+   "type": "Metric",
+   "label": {
+    "ko": "시험 정확도(사람이 확인한 시험 자료)",
+    "en": "test accuracy"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:dataset/fish-market-4",
+   "type": "Dataset",
+   "label": {
+    "ko": "Fish Market 네 종 122마리(도미·농어·강꼬치고기·빙어)",
+    "en": "Fish Market four species"
+   },
+   "page": "index",
+   "anchor": "#big",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:question/active-learning",
+   "type": "Question",
+   "label": {
+    "ko": "라벨을 몇 개 더 달 수 있다면 어느 물고기에 다는 게 가장 이득일까?",
+    "en": "Which fish to label next?"
+   },
+   "page": "index",
+   "anchor": "#outro",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/fish-map",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 1 어시장 물고기 지도",
+    "en": "도구 1 어시장 물고기 지도"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/confidence",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 2 확신도 계산기",
+    "en": "도구 2 확신도 계산기"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/self-training",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 3 자기 학습 실험대",
+    "en": "도구 3 자기 학습 실험대"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/propagation",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 4 라벨 퍼뜨리기 재생기",
+    "en": "도구 4 라벨 퍼뜨리기 재생기"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/break",
+   "type": "Simulation",
+   "label": {
+    "ko": "도구 5 가정 깨뜨리기 실험대",
+    "en": "도구 5 가정 깨뜨리기 실험대"
+   },
+   "page": "index",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:sim/duel",
+   "type": "Simulation",
+   "label": {
+    "ko": "300번 다시 뽑기 측정기",
+    "en": "300번 다시 뽑기 측정기"
+   },
+   "page": "index",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/q1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "퀴즈: 기준선을 먼저 재는 이유",
+    "en": "퀴즈: 기준선을 먼저 재는 이유"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/q2",
+   "type": "QuizItem",
+   "label": {
+    "ko": "퀴즈: 확신도 계산",
+    "en": "퀴즈: 확신도 계산"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/q3",
+   "type": "QuizItem",
+   "label": {
+    "ko": "퀴즈: 문턱이 아주 높을 때",
+    "en": "퀴즈: 문턱이 아주 높을 때"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/q4",
+   "type": "QuizItem",
+   "label": {
+    "ko": "퀴즈: 퍼뜨리기의 가정",
+    "en": "퀴즈: 퍼뜨리기의 가정"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/q5",
+   "type": "QuizItem",
+   "label": {
+    "ko": "퀴즈: 틀린 처음 라벨",
+    "en": "퀴즈: 틀린 처음 라벨"
+   },
+   "page": "index",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/chapelle2006semi",
+   "type": "Work",
+   "label": {
+    "ko": "Chapelle 외 (2006) MIT Press",
+    "en": "Semi-Supervised Learning"
+   },
+   "page": "index",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/zhu2009introduction",
+   "type": "Work",
+   "label": {
+    "ko": "Zhu 외 (2009) Morgan & Claypool",
+    "en": "Introduction to Semi-Supervised Learning"
+   },
+   "page": "index",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/yarowsky1995unsupervised",
+   "type": "Work",
+   "label": {
+    "ko": "Yarowsky (1995) ACL",
+    "en": "Unsupervised Word Sense Disambiguation Rivaling Supervised Methods"
+   },
+   "page": "index",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/zhu2002learning",
+   "type": "Work",
+   "label": {
+    "ko": "Zhu 외 (2002) CMU Technical Report CMU-CALD-02-107",
+    "en": "Learning from Labeled and Unlabeled Data with Label Propagation"
+   },
+   "page": "index",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/zhou2004learning",
+   "type": "Work",
+   "label": {
+    "ko": "Zhou 외 (2004) NeurIPS",
+    "en": "Learning with Local and Global Consistency"
+   },
+   "page": "index",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/lee2013pseudo",
+   "type": "Work",
+   "label": {
+    "ko": "Lee (2013) ICML Workshop on Challenges in Representation Learning",
+    "en": "Pseudo-Label: The Simple and Efficient Semi-Supervised Learning Method for Deep Neural Networks"
+   },
+   "page": "index",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/oliver2018realistic",
+   "type": "Work",
+   "label": {
+    "ko": "Oliver 외 (2018) NeurIPS",
+    "en": "Realistic Evaluation of Deep Semi-Supervised Learning Algorithms"
+   },
+   "page": "index",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/cover1967nearest",
+   "type": "Work",
+   "label": {
+    "ko": "Cover 외 (1967) IEEE Transactions on Information Theory",
+    "en": "Nearest Neighbor Pattern Classification"
+   },
+   "page": "index",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/baseline",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/fish-map",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/confidence",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/confidence",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/self-training",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/self-training",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/label-propagation",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/propagation",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/overlap",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/break",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/semi-supervised-learning",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/duel",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/q1",
+   "p": "lab:assesses",
+   "o": "lab:concept/baseline",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/q2",
+   "p": "lab:assesses",
+   "o": "lab:concept/confidence",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/q3",
+   "p": "lab:assesses",
+   "o": "lab:concept/confidence-threshold",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/q4",
+   "p": "lab:assesses",
+   "o": "lab:concept/cluster-assumption",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/q5",
+   "p": "lab:assesses",
+   "o": "lab:limitation/seed-error",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/baseline-84",
+   "p": "lab:assertedIn",
+   "o": "lab:work/cover1967nearest",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/spread-97",
+   "p": "lab:assertedIn",
+   "o": "lab:work/zhu2002learning",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/spread-97",
+   "p": "lab:assertedIn",
+   "o": "lab:work/zhou2004learning",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/overlap-small-gain",
+   "p": "lab:assertedIn",
+   "o": "lab:work/oliver2018realistic",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/overlap-small-gain",
+   "p": "lab:assertedIn",
+   "o": "lab:work/chapelle2006semi",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/overlap-small-gain",
+   "p": "lab:assertedIn",
+   "o": "lab:work/zhu2009introduction",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/pseudo-label-method",
+   "p": "lab:assertedIn",
+   "o": "lab:work/yarowsky1995unsupervised",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/pseudo-label-method",
+   "p": "lab:assertedIn",
+   "o": "lab:work/lee2013pseudo",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/semi-supervised-learning",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#three",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/semi-supervised-learning",
+   "p": "lab:broader",
+   "o": "lab:topic/unsupervised-learning",
+   "anchor": "#three",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/one-nn",
+   "p": "lab:broader",
+   "o": "lab:topic/knn",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cluster-assumption",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/baseline",
+   "p": "lab:broader",
+   "o": "lab:topic/data-splitting",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/self-training",
+   "p": "lab:broader",
+   "o": "lab:concept/semi-supervised-learning",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/label-propagation",
+   "p": "lab:broader",
+   "o": "lab:concept/semi-supervised-learning",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/baseline",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/confidence",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/confidence",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/self-training",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/self-training",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/label-propagation",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pseudo-label",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/confirmation-bias",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/confirmation-bias",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/confidence-threshold",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/confidence-threshold",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/threshold-stall",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/threshold-stall",
+   "p": "lab:addressedBy",
+   "o": "lab:method/label-propagation",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/label-propagation",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/overlap",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/label-propagation",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/seed-error",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/self-training",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/label-propagation",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/confidence-threshold",
+   "p": "lab:partOf",
+   "o": "lab:method/self-training",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/standardized-distance",
+   "p": "lab:partOf",
+   "o": "lab:method/one-nn",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/bird-photos",
+   "p": "lab:analogyOf",
+   "o": "lab:method/one-nn",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/paint",
+   "p": "lab:analogyOf",
+   "o": "lab:method/label-propagation",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/rumor",
+   "p": "lab:analogyOf",
+   "o": "lab:limitation/seed-error",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/baseline-84",
+   "p": "lab:measuredBy",
+   "o": "lab:metric/test-accuracy",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/spread-97",
+   "p": "lab:measuredBy",
+   "o": "lab:metric/test-accuracy",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/one-nn",
+   "p": "lab:evaluatedOn",
+   "o": "lab:dataset/fish-market-4",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/label",
+   "p": "lab:partOf",
+   "o": "lab:concept/semi-supervised-learning",
+   "anchor": "#three",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/seed-error",
+   "p": "lab:raises",
+   "o": "lab:question/active-learning",
+   "anchor": "#outro",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pseudo-label",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/confidence",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/confidence-threshold",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/self-training",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/label-propagation",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/confirmation-bias",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/standardized-distance",
+   "p": "lab:broader",
+   "o": "lab:topic/knn",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/label",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#three",
+   "confidence": "high"
+  }
+ ]
+}

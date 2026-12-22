@@ -1,0 +1,350 @@
+[
+ {
+  "id": "chapelle2006semi",
+  "type": "book",
+  "title": "Semi-Supervised Learning",
+  "author": [
+   {
+    "family": "Chapelle",
+    "given": "Olivier"
+   },
+   {
+    "family": "Schölkopf",
+    "given": "Bernhard"
+   },
+   {
+    "family": "Zien",
+    "given": "Alexander"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2006
+    ]
+   ]
+  },
+  "container-title": "MIT Press",
+  "lab": {
+   "work": "lab:work/chapelle2006semi",
+   "role": "primary",
+   "supports": [
+    "lab:claim/overlap-small-gain"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "zhu2009introduction",
+  "type": "book",
+  "title": "Introduction to Semi-Supervised Learning",
+  "author": [
+   {
+    "family": "Zhu",
+    "given": "Xiaojin"
+   },
+   {
+    "family": "Goldberg",
+    "given": "Andrew B."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "container-title": "Morgan & Claypool",
+  "lab": {
+   "work": "lab:work/zhu2009introduction",
+   "role": "background",
+   "supports": [
+    "lab:claim/overlap-small-gain"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "yarowsky1995unsupervised",
+  "type": "paper-conference",
+  "title": "Unsupervised Word Sense Disambiguation Rivaling Supervised Methods",
+  "author": [
+   {
+    "family": "Yarowsky",
+    "given": "David"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1995
+    ]
+   ]
+  },
+  "container-title": "ACL",
+  "lab": {
+   "work": "lab:work/yarowsky1995unsupervised",
+   "role": "background",
+   "supports": [
+    "lab:claim/pseudo-label-method"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "zhu2002learning",
+  "type": "report",
+  "title": "Learning from Labeled and Unlabeled Data with Label Propagation",
+  "author": [
+   {
+    "family": "Zhu",
+    "given": "Xiaojin"
+   },
+   {
+    "family": "Ghahramani",
+    "given": "Zoubin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2002
+    ]
+   ]
+  },
+  "container-title": "CMU Technical Report CMU-CALD-02-107",
+  "lab": {
+   "work": "lab:work/zhu2002learning",
+   "role": "primary",
+   "supports": [
+    "lab:claim/spread-97"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "zhou2004learning",
+  "type": "paper-conference",
+  "title": "Learning with Local and Global Consistency",
+  "author": [
+   {
+    "family": "Zhou",
+    "given": "Dengyong"
+   },
+   {
+    "family": "Bousquet",
+    "given": "Olivier"
+   },
+   {
+    "family": "Lal",
+    "given": "Thomas Navin"
+   },
+   {
+    "family": "Weston",
+    "given": "Jason"
+   },
+   {
+    "family": "Schölkopf",
+    "given": "Bernhard"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2004
+    ]
+   ]
+  },
+  "container-title": "NeurIPS",
+  "lab": {
+   "work": "lab:work/zhou2004learning",
+   "role": "background",
+   "supports": [
+    "lab:claim/spread-97"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "lee2013pseudo",
+  "type": "paper-conference",
+  "title": "Pseudo-Label: The Simple and Efficient Semi-Supervised Learning Method for Deep Neural Networks",
+  "author": [
+   {
+    "family": "Lee",
+    "given": "Dong-Hyun"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2013
+    ]
+   ]
+  },
+  "container-title": "ICML Workshop on Challenges in Representation Learning",
+  "lab": {
+   "work": "lab:work/lee2013pseudo",
+   "role": "primary",
+   "supports": [
+    "lab:claim/pseudo-label-method"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "oliver2018realistic",
+  "type": "paper-conference",
+  "title": "Realistic Evaluation of Deep Semi-Supervised Learning Algorithms",
+  "author": [
+   {
+    "family": "Oliver",
+    "given": "Avital"
+   },
+   {
+    "family": "Odena",
+    "given": "Augustus"
+   },
+   {
+    "family": "Raffel",
+    "given": "Colin"
+   },
+   {
+    "family": "Cubuk",
+    "given": "Ekin D."
+   },
+   {
+    "family": "Goodfellow",
+    "given": "Ian"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "NeurIPS",
+  "lab": {
+   "work": "lab:work/oliver2018realistic",
+   "role": "background",
+   "supports": [
+    "lab:claim/overlap-small-gain"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "cover1967nearest",
+  "type": "article-journal",
+  "title": "Nearest Neighbor Pattern Classification",
+  "author": [
+   {
+    "family": "Cover",
+    "given": "Thomas"
+   },
+   {
+    "family": "Hart",
+    "given": "Peter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1967
+    ]
+   ]
+  },
+  "container-title": "IEEE Transactions on Information Theory",
+  "lab": {
+   "work": "lab:work/cover1967nearest",
+   "role": "background",
+   "supports": [
+    "lab:claim/baseline-84"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

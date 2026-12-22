@@ -1,0 +1,605 @@
+<!--META {"title": "반지도학습 물고기 연구실 · 라벨 4마리로 물고기 91마리 가르기", "ctitle": "반지도학습 — 라벨 몇 개와 라벨 없는 많은 데이터로 함께 배우기", "file": "index.html", "og": "og_index.jpg", "cite": "반지도학습 — 라벨 4마리로 물고기 91마리 가르기", "desc": "정답(라벨)이 붙은 물고기 4마리와 라벨 없는 물고기 87마리로 종을 가려내는 반지도학습을, 연구실 식구 아홉 명의 라운드 대결과 여섯 개의 실험 도구로 직접 확인하는 비전공자용 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#cast\">팀 소개</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">단계 1</a><a href=\"#lv2\">단계 2</a><a href=\"#lv3\">단계 3</a><a href=\"#lv4\">단계 4</a><a href=\"#lv5\">단계 5</a><a href=\"#duel\">대결</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>"} -->
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">반지도학습 물고기 연구실 (비전공자판 v1.0)</div>
+<h1>라벨 4마리로 물고기 91마리 가르기 — 반지도학습</h1>
+<p class="q">정답이 붙은 물고기는 4마리뿐이에요. 나머지 87마리는 그냥 버려야 할까요?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-23 · 읽는 시간 약 30분 · 실험 도구 6개</p>
+<div class="sernav"><a href="https://adminmrobo.github.io/Fish_Market_Data_Machine_Learning/">앞: 지도학습 물고기 분류</a><a href="https://adminmrobo.github.io/unsupervised_fish_lab/">앞: 비지도학습 물고기 연구실</a><a class="now" href="index.html">지금: 반지도학습</a></div>
+<say who="doc" e="e08">어시장 선별 공장에서 의뢰가 왔어요. 물고기 종 이름을 사람이 붙여 둔 건 고작 4마리, 이름 없는 물고기가 87마리랍니다. 오늘은 연구실 식구 모두가 두 팀으로 나뉘어 겨룹니다. 저는 심판이에요.</say>
+<say who="robo" e="e16">이름 없는 물고기도 데이터잖아요! 몽땅 써서 학습하면 무조건 좋아져요. 우리 USER팀이 이깁니다!</say>
+<say who="fly" e="e09">몽땅? 모델이 틀리게 붙인 이름까지 다시 배우면 어떻게 될까. 초파리와 features팀은 숫자를 보고 말할게.</say>
+<say who="asst" e="e07">시험용 물고기 31마리는 사람이 이름을 다 확인해 두었어요. 두 팀 주장은 전부 이 31마리로 채점할게요.</say>
+</div></header>
+
+<main class="wrap">
+<section class="level" id="three">
+<h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="three">
+<div><b>무엇을</b><p>정답(라벨)이 붙은 데이터 조금과 라벨 없는 데이터 많이를 <b>함께</b> 써서 배우는 방법이 <b>반지도학습</b>입니다. 지도학습과 비지도학습의 중간입니다.</p></div>
+<div><b>왜 중요한가</b><p>라벨은 사람이 하나씩 확인해야 해서 비쌉니다. 라벨 없는 데이터는 싸고 많습니다. 둘을 함께 쓰면 라벨 비용을 아끼면서 정확도를 올릴 수 있습니다.</p></div>
+<div><b>업무에서는</b><p>불량 사진 판정, 상담 문의 분류, 의료 영상처럼 "데이터는 많은데 정답 달 사람이 부족한" 곳에서 씁니다. 다만 잘못 쓰면 틀린 라벨이 쌓여 오히려 나빠집니다.</p></div>
+</div>
+<p class="calm">코드·수식을 몰라도 됩니다. 슬라이더를 움직이고 버튼을 누르면서 따라오시면 됩니다.</p>
+<details class="abbr"><summary>이 페이지에 나오는 영어 이름 풀이 (눌러서 펼치기)</summary>
+<div class="tb"><table>
+<tr><th>이름</th><th>읽는 법</th><th>뜻</th></tr>
+<tr><td>Label</td><td>라벨</td><td>데이터에 붙인 정답. 여기서는 물고기 종 이름입니다.</td></tr>
+<tr><td>Semi-Supervised Learning</td><td>세미 수퍼바이즈드 러닝</td><td>반지도학습. 라벨 있는 데이터 조금 + 라벨 없는 데이터 많이.</td></tr>
+<tr><td>Pseudo-label</td><td>수도 라벨</td><td>가짜 라벨(임시 라벨). 사람이 아니라 모델이 예측해서 붙인 라벨입니다.</td></tr>
+<tr><td>Self-training</td><td>셀프 트레이닝</td><td>자기 학습. 모델이 붙인 가짜 라벨로 모델을 다시 학습시키는 방법입니다.</td></tr>
+<tr><td>Confidence threshold</td><td>컨피던스 스레숄드</td><td>확신 문턱. 확신도가 이 값 이상인 예측만 가짜 라벨로 씁니다.</td></tr>
+<tr><td>Label propagation</td><td>라벨 프로퍼게이션</td><td>라벨 퍼뜨리기. 가까운 이웃에게 라벨을 차례로 넘겨주는 방법입니다.</td></tr>
+<tr><td>1-NN</td><td>원 엔엔</td><td>1-Nearest Neighbor. 가장 가까운 한 마리의 답을 따르는 분류 방법입니다.</td></tr>
+</table></div></details>
+</section>
+
+<section class="level" id="cast">
+<h2>팀 소개와 이 페이지 사용법</h2>
+<teams/>
+<div class="steps" style="margin-top:16px">
+<div><b>① 읽기</b><br>단계마다 "왜 이 방법을 쓰나" 상자와, 조수가 대신 묻는 수식 상자가 있습니다.</div>
+<div><b>② 움직이기</b><br>실험 도구에서 버튼과 슬라이더를 움직이고 결과 숫자를 봅니다. 모든 계산은 이 페이지 안에서 합니다.</div>
+<div><b>③ 판정 맞히기</b><br>라운드마다 어느 팀이 맞을지 먼저 고르고, 박사의 판정을 확인합니다.</div>
+</div>
+</section>
+
+<section class="level" id="why">
+<h2>왜 반지도학습인가</h2>
+<say who="doc" e="e07">상황 하나로 시작할게요. 선별대 카메라는 하루에 물고기 수천 마리를 찍어요. 그런데 "이건 도미, 이건 농어"라고 이름을 적는 건 숙련된 직원 한 명이 직접 봐야 해요. 하루에 수십 마리가 한계죠. 그럼 이름 없는 수천 마리는 쓸모가 없을까요?</say>
+<div class="recap"><b>30초 복습 — 지도학습과 비지도학습.</b> <b>지도학습</b>은 정답이 붙은 데이터로 "이런 물고기는 도미"를 배웁니다(<a href="https://adminmrobo.github.io/Fish_Market_Data_Machine_Learning/">지도학습 물고기 분류</a>). <b>비지도학습</b>은 정답 없이 비슷한 것끼리 묶기만 합니다. 묶음에 이름은 못 붙입니다(<a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a>). 반지도학습은 둘을 섞습니다. <b>이름은 지도학습에서, 묶음 모양은 비지도학습에서</b> 가져옵니다.</div>
+<div class="tb"><table>
+<tr><th></th><th>지도학습</th><th>비지도학습</th><th>반지도학습</th></tr>
+<tr><td>쓰는 데이터</td><td>라벨 있는 것만</td><td>라벨 없는 것만</td><td>라벨 조금 + 라벨 없는 것 많이</td></tr>
+<tr><td>결과</td><td>종 이름을 맞힘</td><td>무리로 묶음(이름 없음)</td><td>종 이름을 맞힘</td></tr>
+<tr><td>약점</td><td>라벨 비용이 큼</td><td>무리가 무슨 종인지 모름</td><td>틀린 가짜 라벨이 쌓일 수 있음</td></tr>
+</table></div>
+</section>
+
+<section class="level" id="big">
+<h2>큰 그림 — 오늘 쓸 물고기와 다섯 단계</h2>
+<div class="map"><span>지도학습: 라벨로 배우기</span><i>→</i><span>비지도학습: 라벨 없이 묶기</span><i>→</i><span class="now">반지도학습: 라벨 조금 + 묶음 모양</span><i>→</i><span>다음: 사람이 어디에 라벨을 달지 고르기</span></div>
+<p class="sub">공개 Fish Market 데이터 중 네 종, 122마리를 씁니다. 도미 35, 농어 56, 강꼬치고기 17, 빙어 14마리입니다. 물고기마다 두 가지만 봅니다. ① <b>몸높이 비율</b>(몸높이 ÷ 몸길이, %) ② <b>몸길이</b>(cm).</p>
+<div class="tb"><table>
+<tr><th>나눈 몫</th><th>마릿수</th><th>라벨</th><th>쓰는 곳</th></tr>
+<tr><td>라벨 있는 물고기</td><td>4 (종마다 1마리)</td><td>사람이 확인</td><td>학습</td></tr>
+<tr><td>라벨 없는 물고기</td><td>87</td><td>없음</td><td>학습(반지도학습에서만)</td></tr>
+<tr><td>시험용 물고기</td><td>31</td><td>사람이 확인</td><td>채점만. 학습에는 절대 쓰지 않음</td></tr>
+</table></div>
+<p class="sub">다섯 단계: ① 라벨 4마리로만 배우면 몇 점? → ② 모델의 예측은 얼마나 확실한가(확신도) → ③ 확실한 것만 골라 가짜 라벨로 다시 배우기 → ④ 가까운 이웃에게 라벨을 차례로 퍼뜨리기 → ⑤ 가정이 깨지면 무슨 일이 생기나. 그다음 300번 다시 뽑아 두 팀이 대결합니다.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="level" id="lv1">
+<div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>라벨 4마리로만 배우면 — 몇 마리를 맞힐까</h2></div>
+<span class="lvtag g">일상: 사진 4장만 보고 새를 구별하기</span><span class="lvtag">방법: 가장 가까운 한 마리 따라가기(1-NN)</span>
+<say who="doc" e="e07">새 도감에서 사진 4장만 보고 공원의 새를 구별한다고 해 봐요. 새 한 마리를 보면 "4장 중 어느 사진과 제일 닮았나"로 정하겠죠. 오늘 모델도 똑같이 합니다. 그리고 그 방법이 얼마나 맞는지 먼저 재 볼게요. 이것이 <b>기준선</b>입니다.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 라벨이 4마리뿐입니다. 복잡한 모델은 4마리로 배울 수 없습니다.</li>
+<li><b>앞 방법의 한계</b> — "몸길이 30cm 넘으면 도미" 같은 손 규칙은 종이 넷만 돼도 금방 깨집니다.</li>
+<li><b>해법</b> — 새 물고기와 <b>가장 가까운 라벨 물고기 한 마리</b>의 종을 그대로 따릅니다(1-NN). 라벨이 늘면 따라갈 이웃이 늘어 저절로 좋아집니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 처음 보는 물고기를, 이름을 아는 물고기 중 제일 닮은 녀석과 같은 종이라고 부르는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">"가장 가깝다"는 걸 어떻게 재요? 몸높이 비율은 %, 몸길이는 cm라서 단위가 다른데요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 두 점 사이 거리, 즉 피타고라스 정리예요. 다만 단위를 맞추려고 먼저 각 값을 <b>보통 퍼진 폭</b>으로 나눕니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>Δ높이</td><td>두 물고기의 몸높이 비율 차이 ÷ 8.9 (몸높이 비율이 보통 퍼진 폭)</td></tr>
+<tr><td>Δ길이</td><td>두 물고기의 몸길이 차이 ÷ 12.65 (몸길이가 보통 퍼진 폭, cm)</td></tr>
+<tr><td>d</td><td>거리(디). d = √(Δ높이² + Δ길이²)</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>라벨 없는 물고기 A: 몸높이 비율 41.1%, 몸길이 34.5cm<br>라벨 도미: 44.5%, 42.6cm → Δ높이 = 3.4 ÷ 8.9 ≈ 0.38, Δ길이 = 8.1 ÷ 12.65 ≈ 0.64<br>d = √(0.38² + 0.64²) = √(0.14 + 0.41) = √0.55 ≈ <b>0.75</b><br>라벨 농어(27.2%, 19.2cm)와는 d ≈ <b>1.98</b> → A는 도미를 따라갑니다.</p>
+<say who="asst" e="e10">아하, 단위를 같은 눈금으로 맞춘 다음 피타고라스로 재는 거군요!</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>처음 간 동네에서 길을 물을 때 가장 가까이 있는 사람에게 묻는 것과 같아요. 물어볼 사람이 4명뿐이면 멀리 있는 사람에게 물어야 해서 틀리기 쉽습니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>공장에 새 제품이 들어오면 불량 사진이 몇 장뿐인 경우가 많아요. 그 몇 장으로만 만든 판정기가 얼마나 맞는지 먼저 재 두어야, 나중에 무엇을 해도 "정말 나아졌나"를 말할 수 있습니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">라벨 4마리로 배운 모델은 시험용 31마리 중 몇 마리를 맞힐까요?</say>
+<say who="robo" e="e16">종마다 대표가 한 마리씩 있잖아요. 4마리면 충분해요. 거의 다 맞힐걸요!</say>
+<say who="x1" e="e09">농어는 크기가 제각각이야. 큰 농어는 강꼬치고기 쪽에 더 가깝지 않을까? 직접 찍어 보자.</say>
+<say who="asst" e="e07">아래 지도에서 "4마리로 시험 보기"를 누르면 시험용 물고기를 채점해요. 틀린 물고기는 ✕로 표시할게요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 1</span>어시장 물고기 지도 — 라벨 4마리와 라벨 없는 87마리</h3>
+<p class="how">가로는 몸높이 비율, 세로는 몸길이입니다. 큰 원 4개가 라벨 있는 물고기이고 회색 점이 라벨 없는 물고기입니다. "정답 색 보기"는 사람만 아는 실제 종 색을 잠깐 보여 줍니다(모델은 이 색을 모릅니다).</p>
+<div class="ctrl"><div class="group" id="t1mode"><span class="glabel">보기</span><button class="bt" data-v="model" aria-pressed="true">모델이 보는 것</button><button class="bt" data-v="truth" aria-pressed="false">정답 색 보기</button></div>
+<button class="bt primary" id="t1sup">4마리로 시험 보기</button><button class="bt" id="t1all">87마리에도 사람이 라벨을 달면?</button></div>
+<div class="readout"><div>라벨 있는 물고기<b id="t1n">4마리</b></div><div>시험 맞힌 수<b id="t1ok">-</b></div><div>정확도<b id="t1acc">-</b></div></div>
+<div class="cwrap"><canvas id="cv1" aria-label="몸높이 비율과 몸길이로 그린 물고기 지도"></canvas></div>
+<div class="legend" id="t1leg"></div>
+<p class="msg" id="t1msg">버튼을 눌러 채점해 보세요.</p>
+<p class="lim">이 단계의 한계: 라벨이 4마리뿐이면 따라갈 이웃이 너무 멀리 있습니다. 라벨을 더 달면 좋아지지만, 그만큼 사람 손이 듭니다.</p>
+</div>
+<round no="1" title="라벨 4마리면 시험용 31마리를 거의 다 맞힐까?" win="b">
+<cu who="robo" e="e16">종마다 대표가 하나씩 있으니 거의 다 맞혀요!</cu>
+<cb who="x1" e="e09">큰 농어가 강꼬치고기 쪽으로 붙을 거야. 4마리로는 모자라.</cb>
+<verdict e="e10">라벨 4마리로는 31마리 중 26마리(84%)를 맞힙니다. 틀린 5마리는 모두 몸길이 41cm가 넘는 큰 농어였어요. 4마리는 강꼬치고기로, 1마리는 도미로 불렀습니다. 87마리에 사람이 라벨을 다 달면 31마리 모두(100%) 맞힙니다. 이 16%포인트 차이를 <b>라벨 없이</b> 얼마나 좁힐 수 있는지가 오늘의 문제예요. 초파리와 features팀 승리입니다.</verdict>
+</round>
+<div class="quiz"><quiz q="라벨 4마리 모델의 점수(84%)를 먼저 재 두는 이유로 가장 알맞은 것은?" ans="b" ok="맞아요. 기준선이 있어야 반지도학습이 정말 나아졌는지 비교할 수 있습니다." no="기준선은 비교의 출발점입니다. 나중에 어떤 방법을 써도 이 숫자보다 나은지 확인합니다."><o v="a">점수가 높으면 반지도학습이 필요 없어서</o><o v="b">나중 방법이 정말 나아졌는지 비교하려고</o><o v="c">시험용 물고기를 학습에 넣으려고</o></quiz></div>
+<details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>KNeighborsClassifier(n_neighbors=1).fit(X_lab, y_lab).score(X_test, y_test)</code> — 라벨 있는 물고기로 가장 가까운 한 마리 분류기를 만들고, 시험용 물고기로 정확도를 잰다는 뜻입니다.</p></details>
+</section>
+
+<!-- 단계 2 -->
+<section class="level" id="lv2">
+<div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>확신도 — 모델의 예측은 얼마나 확실한가</h2></div>
+<span class="lvtag g">일상: "아마 도미?" 와 "틀림없이 도미!"</span><span class="lvtag">방법: 가장 가까운 거리 ÷ 다른 종까지 거리</span>
+<say who="doc" e="e07">이제 라벨 없는 87마리를 써 볼 차례예요. 가장 쉬운 생각은 "모델이 예측한 종을 그냥 정답처럼 붙이자"예요. 이렇게 모델이 붙인 라벨을 <b>가짜 라벨</b>이라고 불러요. 그런데 예측이 다 똑같이 믿을 만할까요?</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 87마리 모두에 가짜 라벨을 붙이면, 틀린 예측도 정답처럼 섞입니다.</li>
+<li><b>앞 방법의 한계</b> — 1단계 모델은 "도미다"만 말하고 얼마나 확실한지는 말하지 않습니다.</li>
+<li><b>해법</b> — 가장 가까운 라벨 물고기까지 거리(d1)와, <b>다른 종</b> 중 가장 가까운 라벨 물고기까지 거리(d2)를 비교합니다. d1이 d2보다 훨씬 짧으면 확실하고, 비슷하면 헷갈리는 겁니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 두 후보 중 한쪽에 바짝 붙어 있으면 자신 있게, 둘 사이 한가운데에 있으면 머뭇거리며 답하는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">확신도 = 1 − d1 ÷ d2 … 왜 1에서 빼요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 비율(분수)이에요. d1 ÷ d2는 0과 1 사이 값이고, 작을수록 한쪽에 가깝다는 뜻이에요. 1에서 빼면 "클수록 확실"로 읽기 쉬워집니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>d1</td><td>가장 가까운 라벨 물고기까지 거리(이 물고기가 따라갈 종)</td></tr>
+<tr><td>d2</td><td>그 종이 <b>아닌</b> 라벨 물고기 중 가장 가까운 거리</td></tr>
+<tr><td>확신도</td><td>1 − d1 ÷ d2. 0이면 두 종 사이 한가운데, 1에 가까울수록 확실</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>1단계의 물고기 A: d1(도미) ≈ 0.75, d2(농어) ≈ 1.98<br>확신도 = 1 − 0.75 ÷ 1.98 = 1 − 0.38 = <b>0.62</b><br>만약 d1 = 1.0, d2 = 1.1이었다면 1 − 0.91 = <b>0.09</b> → 거의 반반이에요.</p>
+<say who="asst" e="e10">0.62는 꽤 자신 있는 거고, 0.09는 동전 던지기에 가깝군요!</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>시장에서 "이건 도미예요"라고 말하는 상인도, 눈빛이 단호할 때와 머뭇거릴 때가 다르죠. 머뭇거리는 대답까지 받아 적으면 장보기 메모가 틀려집니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>상담 문의 자동 분류에서 확신도가 낮은 문의는 사람 상담원에게 넘기고, 확신도가 높은 문의만 자동 처리합니다. 확신도는 "어디까지 맡길지"를 정하는 손잡이입니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">87마리에 예측을 전부 가짜 라벨로 붙이고, 91마리로 다시 배우면 점수가 오를까요?</say>
+<say who="moa" e="e16">데이터가 4마리에서 91마리로 늘잖아요. 당연히 오르죠! 바로 돌려 볼게요.</say>
+<say who="x2" e="e09">모델이 이미 틀린 걸 정답이라고 다시 외우는 거잖아. 숫자부터 보자.</say>
+<say who="sia" e="e07">물고기를 하나씩 골라 확신도를 볼 수 있어요. 아래쪽 버튼은 87마리에 전부 붙여 보는 실험이에요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 2</span>확신도 계산기 — 물고기 한 마리씩 보기</h3>
+<p class="how">슬라이더로 라벨 없는 물고기를 고르면, 가장 가까운 라벨 물고기(실선)와 다른 종 중 가장 가까운 라벨 물고기(점선)까지 거리를 재서 확신도를 계산합니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">라벨 없는 물고기 번호</span><input type="range" id="t2i" min="1" max="87" step="1" value="4"><span class="val" id="t2iV">4</span></label>
+<button class="bt" id="t2low">가장 헷갈리는 물고기</button></div>
+<div class="eq" id="t2eq"></div>
+<div class="readout"><div>따라갈 종<b id="t2c">-</b></div><div>d1<b id="t2d1">-</b></div><div>d2<b id="t2d2">-</b></div><div>확신도<b id="t2cf">-</b></div><div>실제 종(채점용)<b id="t2y">-</b></div></div>
+<div class="cwrap"><canvas id="cv2" aria-label="고른 물고기와 가까운 라벨 물고기까지 거리"></canvas></div>
+<div class="ctrl" style="margin-top:10px"><button class="bt primary" id="t2all">87마리에 예측을 전부 가짜 라벨로 붙이고 다시 시험</button></div>
+<div class="readout"><div>붙인 가짜 라벨<b id="t2n">-</b></div><div class="bad">그중 틀린 것<b id="t2w">-</b></div><div>다시 본 시험<b id="t2ok">-</b></div></div>
+<div class="cwrap"><canvas id="cv2b" aria-label="확신도별 가짜 라벨이 맞았는지 틀렸는지"></canvas></div>
+<div class="legend"><span><i style="background:#15803d"></i>맞은 가짜 라벨</span><span><i style="background:#c2410c"></i>틀린 가짜 라벨</span></div>
+<p class="msg" id="t2msg">아래 버튼을 눌러 전부 붙여 보세요.</p>
+<p class="lim">이 단계의 한계: 예측을 한 번에 전부 붙이면, 모델은 자기가 이미 내린 답을 다시 외울 뿐입니다. 새로 배우는 것이 없습니다.</p>
+</div>
+<round no="2" title="예측을 전부 가짜 라벨로 붙여 다시 배우면 점수가 오를까?" win="b">
+<cu who="moa" e="e16">데이터가 91마리로 늘었으니 당연히 올라요!</cu>
+<cb who="x2" e="e09">틀린 예측을 정답이라고 다시 외우면 같은 답만 나와.</cb>
+<verdict e="e10">87마리 중 11마리에 틀린 가짜 라벨이 붙었고, 다시 본 시험은 그대로 26마리(84%)입니다. 모델이 내린 답을 모델이 다시 배웠으니 달라질 게 없어요. 그런데 아래 그래프를 보세요. 틀린 가짜 라벨은 거의 다 <b>확신도가 낮은 쪽</b>에 몰려 있어요. 이게 다음 단계의 실마리입니다. 초파리와 features팀 승리입니다.</verdict>
+</round>
+<div class="quiz"><quiz q="확신도 = 1 − d1 ÷ d2 에서, d1 = 0.5, d2 = 2.0 이면 확신도는?" ans="c" ok="맞아요. 1 − 0.5 ÷ 2.0 = 1 − 0.25 = 0.75입니다." no="먼저 d1 ÷ d2 = 0.25를 구하고, 1에서 빼 보세요."><o v="a">0.25</o><o v="b">0.5</o><o v="c">0.75</o></quiz></div>
+<details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>d, idx = nn.kneighbors(X_unl)</code> — 라벨 없는 물고기마다 라벨 물고기까지 거리를 구한다는 뜻입니다. 확신도는 이 거리로 직접 계산합니다.</p></details>
+</section>
+
+<!-- 단계 3 -->
+<section class="level" id="lv3">
+<div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>확실한 것만 골라 다시 배우기 — 확신 문턱과 반복</h2></div>
+<span class="lvtag g">일상: 확실한 것부터 메모하기</span><span class="lvtag">방법: 자기 학습(셀프 트레이닝)</span><span class="lvtag">설정: 확신 문턱</span>
+<say who="doc" e="e07">2단계에서 틀린 가짜 라벨이 확신도 낮은 쪽에 몰려 있었죠. 그럼 이렇게 해 봐요. ① 확신도가 문턱 이상인 물고기에만 가짜 라벨을 붙인다. ② 붙인 물고기까지 라벨 물고기로 넣고 다시 예측한다. ③ 더 붙일 게 없을 때까지 반복한다. 이것이 <b>자기 학습</b>입니다.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 전부 붙이면 틀린 가짜 라벨이 섞이고, 점수도 오르지 않습니다.</li>
+<li><b>앞 방법의 한계</b> — 한 번에 다 붙이면 모델이 처음 실력 그대로 답을 굳혀 버립니다.</li>
+<li><b>해법</b> — 확실한 것만 먼저 붙이면, 라벨 물고기가 늘어나 <b>헷갈리던 물고기 근처에도 이웃이 생깁니다.</b> 다음 회차에는 그 물고기들도 확실해집니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 확실히 아는 문제부터 풀면, 그 답이 힌트가 되어 어려운 문제도 풀리는 것과 같아요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">문턱 t를 높이면 무조건 좋은 거 아니에요? 확실한 것만 붙이니까요.</say>
+<p class="school"><b>학교 수학으로 보면</b> 부등식이에요. "확신도 ≥ t"를 만족하는 물고기만 고릅니다. t가 커지면 고르는 물고기가 줄어듭니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>t</td><td>확신 문턱(티). 0이면 전부 붙이기, 1에 가까우면 거의 안 붙임</td></tr>
+<tr><td>회차</td><td>붙이고 → 다시 예측하는 한 바퀴</td></tr>
+<tr><td>남은 물고기</td><td>끝까지 문턱을 못 넘어 라벨 없이 남은 물고기</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기 (이 페이지의 나눔 그대로)</b><br>t = 0.4 → 1회차 66마리, 2회차 10마리, 3회차 10마리, 4회차 1마리. 틀린 것 0마리, 남은 것 0마리, 시험 31/31<br>t = 0.8 → 틀린 것 0마리지만 31마리가 끝까지 남아, 시험 28/31</p>
+<say who="asst" e="e14">높이면 틀린 건 줄지만, 너무 높이면 붙일 게 바닥나서 멈추는군요.</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>낯선 동네 지도를 그릴 때 확실히 아는 가게부터 표시하면, 그 가게를 기준으로 옆 가게 위치도 확실해집니다. 처음부터 헷갈리는 곳까지 다 그리면 지도 전체가 틀어져요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>이미지 분류 회사들은 사람이 확인한 사진으로 먼저 학습한 뒤, 확신도가 높은 예측만 골라 학습 자료에 더하는 과정을 여러 번 되풀이합니다. 문턱은 검증 자료로 골라 둡니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">문턱을 높일수록 시험 점수도 계속 오를까요?</say>
+<say who="robo" e="e16">당연하죠! 문턱이 높을수록 깨끗한 라벨만 들어오니까 점수도 높아져요.</say>
+<say who="fly" e="e09">문턱이 너무 높으면 아무도 못 넘어. 문턱을 0부터 0.9까지 끝까지 밀어 보자.</say>
+<say who="asst" e="e07">슬라이더로 문턱을 정하고 "한 회차씩" 또는 "끝까지"를 누르세요. 아래 그래프는 문턱마다 시험 점수를 한꺼번에 계산한 거예요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 3</span>자기 학습 실험대 — 확신 문턱 정하고 반복하기</h3>
+<p class="how">색이 칠해진 작은 점이 가짜 라벨을 받은 물고기, 회색이 아직 남은 물고기, ✕가 틀린 가짜 라벨입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">확신 문턱 t</span><input type="range" id="t3t" min="0" max="0.9" step="0.05" value="0.4"><span class="val" id="t3tV">0.40</span></label>
+<button class="bt" id="t3step">한 회차씩</button><button class="bt primary" id="t3run">끝까지</button><button class="bt" id="t3reset">처음으로</button></div>
+<div class="readout"><div>회차<b id="t3r">0</b></div><div>붙인 가짜 라벨<b id="t3n">0</b></div><div class="bad">틀린 가짜 라벨<b id="t3w">0</b></div><div>남은 물고기<b id="t3l">87</b></div><div class="good">시험 맞힌 수<b id="t3ok">-</b></div></div>
+<div class="cwrap"><canvas id="cv3" aria-label="자기 학습 중인 물고기 지도"></canvas></div>
+<div class="cwrap"><canvas id="cv3b" aria-label="확신 문턱별 시험 정확도와 틀린 가짜 라벨 수"></canvas></div>
+<div class="legend"><span><i style="background:#2563eb"></i>시험 정확도(%)</span><span><i style="background:#c2410c"></i>틀린 가짜 라벨 수</span><span><i style="background:#9aa1b2"></i>끝까지 남은 물고기 수</span></div>
+<p class="msg" id="t3msg">"끝까지"를 눌러 보세요.</p>
+<p class="lim">이 단계의 한계: 좋은 문턱은 데이터마다 다릅니다. 문턱을 시험용 물고기 점수로 고르면 시험을 미리 본 셈이 되므로, 실제로는 따로 떼어 둔 검증 자료로 고릅니다.</p>
+</div>
+<round no="3" title="확신 문턱은 높을수록 좋을까?" win="d">
+<cu who="robo" e="e16">높을수록 틀린 가짜 라벨이 줄어요. 깨끗한 게 최고!</cu>
+<cb who="fly" e="e09">높이면 붙일 게 바닥나서 멈춰. 중간이 제일 좋아.</cb>
+<verdict e="e10">두 팀 다 반만 맞았어요. 문턱을 0.8로 올리면 틀린 가짜 라벨은 0마리가 되지만 31마리가 남아 시험은 28/31입니다. 0.4에서는 틀린 것 0, 남은 것 0으로 31/31이에요. 0.3 이하로 내리면 틀린 가짜 라벨이 11~12마리로 늘고 26/31로 돌아갑니다. <b>깨끗함과 양 사이의 균형</b>이 답입니다. 무승부, 0.5점씩입니다.</verdict>
+</round>
+<div class="quiz"><quiz q="확신 문턱을 아주 높게(0.9) 잡으면 생기는 일로 맞는 것은?" ans="a" ok="맞아요. 이 페이지 나눔에서 t = 0.9이면 79마리가 끝까지 남고 시험은 25/31로 떨어집니다." no="문턱이 높으면 틀린 라벨은 줄지만, 문턱을 넘는 물고기도 거의 없어집니다."><o v="a">틀린 가짜 라벨은 거의 없지만, 대부분이 라벨 없이 남는다</o><o v="b">모든 물고기가 맞는 가짜 라벨을 받는다</o><o v="c">틀린 가짜 라벨이 가장 많아진다</o></quiz></div>
+<details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>SelfTrainingClassifier(base, threshold=0.4).fit(X, y_with_minus1)</code> — 라벨 없는 물고기를 −1로 표시해 넣으면, 확신도가 0.4 이상인 예측을 가짜 라벨로 붙이며 반복한다는 뜻입니다. scikit-learn의 확신도는 모델이 내는 확률이라, 이 페이지의 거리 비율과 계산 방법은 다릅니다.</p></details>
+</section>
+
+<!-- 단계 4 -->
+<section class="level" id="lv4">
+<div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>이웃 따라 퍼뜨리기 — 가까운 물고기부터 한 마리씩</h2></div>
+<span class="lvtag g">일상: 소문이 옆 사람에게 번지듯</span><span class="lvtag">방법: 라벨 퍼뜨리기</span>
+<say who="doc" e="e07">3단계를 끝까지 밀어붙여 볼까요? 문턱 대신 이렇게 정합니다. "지금 라벨 있는 물고기에 <b>가장 가까운</b> 라벨 없는 물고기 딱 한 마리"에게 라벨을 넘기고, 또 그다음 가장 가까운 한 마리에게 넘기고… 비지도학습에서 본 "가까운 것끼리는 같은 무리"라는 생각을 그대로 씁니다.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 3단계는 문턱을 잘 골라야 하고, 문턱은 데이터마다 다릅니다.</li>
+<li><b>앞 방법의 한계</b> — 한 회차에 수십 마리를 한꺼번에 붙이면, 무리 끝자락의 헷갈리는 물고기도 같이 붙습니다.</li>
+<li><b>해법</b> — 한 번에 한 마리, 가장 가까운 것부터 넘깁니다. 라벨은 <b>같은 무리 안에서 먼저</b> 퍼지고, 무리 사이의 빈 곳은 맨 나중에 건넙니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 물감 방울 4개를 떨어뜨리면, 물감이 가까운 곳부터 번져 결국 각자 자기 무리를 물들이는 것과 같아요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">매번 "가장 가까운 한 쌍"을 찾는다고요? 어떻게 찾아요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 최솟값 찾기예요. (라벨 있는 물고기, 라벨 없는 물고기) 모든 짝의 거리 중 가장 작은 것을 고릅니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>한 걸음</td><td>모든 짝의 거리 d 중 최솟값을 찾는다 → 그 라벨 없는 물고기가 짝의 종을 받는다</td></tr>
+<tr><td>반복</td><td>87마리가 모두 라벨을 받을 때까지 87번</td></tr>
+<tr><td>가정</td><td>가까운 물고기는 같은 종이다(무리 가정)</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>첫 걸음: 4마리 × 87마리 = 348개 짝 중 가장 짧은 거리를 고릅니다.<br>87번째 걸음: 90마리 × 1마리 = 90개 짝 중에서 고릅니다.<br>이 페이지 나눔에서는 87마리 모두 맞는 종을 받았고(틀린 것 0), 시험은 <b>31/31</b>입니다.</p>
+<say who="asst" e="e10">가까운 것부터 차근차근이라, 무리를 건너뛰는 실수가 적은 거군요!</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>단체 사진에서 아는 사람 4명의 이름만 들었어도, 그 옆에 바짝 붙어 선 사람은 같은 동아리겠다고 짐작할 수 있죠. 멀리 떨어진 사람은 마지막에 조심스럽게 짐작합니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>온라인 쇼핑몰은 상품 몇 개에만 사람이 분류를 달고, 함께 자주 팔리거나 설명이 닮은 상품으로 분류를 퍼뜨립니다. 사기 계좌 탐지에서도 확인된 계좌와 돈이 자주 오간 계좌로 의심 표시를 퍼뜨립니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">라벨 4마리로 시작해 이웃 따라 퍼뜨리면, 87마리에 사람이 라벨을 단 것만큼 맞힐 수 있을까요?</say>
+<say who="moa" e="e19">물감처럼 번지면 무리마다 딱딱 물들 거예요. 거의 다 맞힐 수 있어요!</say>
+<say who="x3" e="e09">이번 나눔이 운 좋게 쉬웠던 건 아닐까? 조건을 바꿔도 되는지는 대결에서 확인하자.</say>
+<say who="sia" e="e07">재생을 누르면 한 마리씩 라벨이 번지는 걸 볼 수 있어요. 선은 라벨을 넘겨준 이웃이에요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 4</span>라벨 퍼뜨리기 재생기</h3>
+<p class="how">재생하면 가장 가까운 짝부터 한 마리씩 라벨을 넘깁니다. 각 물고기에서 나온 선은 "누구에게서 라벨을 받았나"입니다.</p>
+<div class="ctrl"><button class="bt primary" id="t4play">재생</button><button class="bt" id="t4step">한 걸음</button><button class="bt" id="t4end">끝으로</button><button class="bt" id="t4reset">처음으로</button>
+<label class="group"><span class="glabel">걸음</span><input type="range" id="t4k" min="0" max="87" step="1" value="0"><span class="val" id="t4kV">0</span></label></div>
+<div class="readout"><div>라벨 받은 물고기<b id="t4n">0 / 87</b></div><div class="bad">틀린 라벨<b id="t4w">0</b></div><div>이번 걸음의 거리<b id="t4d">-</b></div><div class="good">끝난 뒤 시험<b id="t4ok">-</b></div></div>
+<div class="cwrap"><canvas id="cv4" aria-label="라벨이 이웃을 따라 퍼지는 물고기 지도"></canvas></div>
+<p class="msg" id="t4msg">재생을 눌러 보세요. 걸음 수가 늘수록 이번 걸음의 거리도 보세요. 무리 사이를 건너는 순간 거리가 갑자기 커집니다.</p>
+<p class="lim">이 단계의 한계: "가까우면 같은 종"이라는 가정에 전부를 겁니다. 두 종이 같은 자리에 섞여 있거나, 처음 라벨 하나가 틀렸다면 틀린 라벨도 똑같이 퍼집니다(5단계).</p>
+</div>
+<round no="4" title="라벨 4마리로 퍼뜨리면, 사람이 87마리에 라벨 단 것만큼 맞힐까?" win="u">
+<cu who="moa" e="e19">무리마다 번지니까 거의 다 맞혀요!</cu>
+<cb who="x3" e="e09">이번 나눔이 운 좋게 쉬웠던 거 아냐?</cb>
+<verdict e="e10">이 나눔에서는 87마리 모두 맞는 종을 받아 31/31, 사람이 다 단 것과 같습니다. 운이었는지는 대결에서 300번 다시 나눠 확인하는데, 평균도 97%로 사람이 다 단 100%에 가까워요. 이번에는 주판봇 USER팀 승리입니다. X3의 의심도 좋은 습관이었어요.</verdict>
+</round>
+<div class="quiz"><quiz q="라벨 퍼뜨리기가 기대는 가정은?" ans="b" ok="맞아요. 가까운 물고기는 같은 종이라는 무리 가정입니다. 비지도학습의 묶기와 같은 생각이에요." no="퍼뜨리기는 가까운 이웃에게 라벨을 넘깁니다. 무엇을 믿어야 할까요?"><o v="a">종마다 물고기 수가 같다</o><o v="b">가까운 물고기는 같은 종이다</o><o v="c">무거운 물고기일수록 정확하다</o></quiz></div>
+<details class="code"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>LabelSpreading(kernel='knn', n_neighbors=7).fit(X, y_with_minus1)</code> — 이웃끼리 연결한 그물을 따라 라벨을 퍼뜨린다는 뜻입니다. 이 페이지의 "한 마리씩 가장 가까운 것부터"는 같은 생각을 가장 단순하게 만든 판입니다.</p></details>
+</section>
+
+<!-- 단계 5 -->
+<section class="level" id="lv5">
+<div class="lvhead"><div class="lvno">5<small>단계</small></div><h2>가정이 깨질 때 — 틀린 라벨도 똑같이 퍼진다</h2></div>
+<span class="lvtag g">일상: 잘못된 소문도 빨리 번진다</span><span class="lvtag">방법: 실패 사례 두 가지</span>
+<say who="doc" e="e07">반지도학습이 늘 잘 될까요? 두 가지를 바꿔 볼게요. ① 생김새가 농어와 겹치는 <b>로치</b>(19마리)를 다섯 번째 종으로 넣는다. ② 처음 라벨 4마리 중 하나를 사람이 <b>잘못 적었다</b>(농어를 도미로).</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 실험을 하나</h4>
+<ol><li><b>문제 상황</b> — 현장 데이터는 종끼리 겹치고, 사람도 라벨을 틀립니다.</li>
+<li><b>앞 방법의 한계</b> — 퍼뜨리기와 자기 학습은 "가까우면 같은 종", "처음 라벨은 맞다"를 믿습니다.</li>
+<li><b>확인할 것</b> — 이 믿음이 깨지면, 라벨 없는 데이터가 오히려 <b>틀린 라벨을 대량 생산</b>하는지 봅니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 물감을 떨어뜨린 곳이 틀렸거나 두 무리가 뒤섞여 있으면, 번질수록 엉뚱한 색이 넓어집니다.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">어떤 숫자를 봐야 "반지도학습이 손해"인지 알 수 있어요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 두 값의 차이(뺄셈)예요. 반지도학습 점수에서 기준선(라벨 있는 것만) 점수를 뺍니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>이득</td><td>반지도학습 시험 점수 − 기준선 시험 점수. 0 이하면 쓸 이유가 없음</td></tr>
+<tr><td>틀린 비율</td><td>틀린 가짜 라벨 수 ÷ 붙인 가짜 라벨 수</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기 (로치를 넣은 다섯 종)</b><br>기준선 25/36(69%), 퍼뜨리기 26/36(72%) → 이득 1마리<br>틀린 가짜 라벨 26 ÷ 100 = <b>26%</b><br>사람이 100마리에 다 단다면 31/36(86%)</p>
+<say who="asst" e="e20">라벨 100개를 붙였는데 4개 중 1개꼴로 틀렸다니… 거의 이득이 없네요.</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>"저 가게 맛있대"라는 소문은 처음 말한 사람이 틀렸어도 똑같이 퍼집니다. 퍼진 소문의 양이 많다고 맞는 소문이 되지는 않아요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>반지도학습을 도입할 때는 ① 처음 라벨을 두 사람이 교차 확인하고 ② 가짜 라벨 중 일부를 사람이 뽑아 검사하고 ③ 점수는 사람이 확인한 시험 자료로만 잽니다. 이 셋이 없으면 틀린 라벨이 소리 없이 쌓입니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">로치를 넣거나 처음 라벨 하나가 틀리면, 퍼뜨리기는 어떻게 될까요?</say>
+<say who="robo" e="e16">라벨 없는 데이터는 많을수록 이득이에요. 종이 늘어도 상관없어요!</say>
+<say who="x1" e="e24">로치랑 농어는 몸높이 비율이 거의 같아. 섞인 자리에서 물감이 엉뚱하게 번질 거야.</say>
+<say who="asst" e="e07">두 버튼을 켜고 끄며 결과를 비교해 보세요. 틀린 라벨을 받은 물고기는 ✕로 보여요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 5</span>가정 깨뜨리기 실험대</h3>
+<p class="how">조건을 고르면 기준선(라벨 있는 것만), 이웃 따라 퍼뜨리기, 사람이 다 단 경우를 같은 시험으로 채점합니다.</p>
+<div class="ctrl"><div class="group" id="t5set"><span class="glabel">물고기</span><button class="bt" data-v="f4" aria-pressed="true">네 종</button><button class="bt" data-v="f5" aria-pressed="false">로치를 넣은 다섯 종</button></div>
+<div class="group" id="t5bad"><span class="glabel">처음 라벨</span><button class="bt" data-v="ok" aria-pressed="true">모두 맞음</button><button class="bt" data-v="bad" aria-pressed="false">농어 하나를 도미로 잘못 적음</button></div></div>
+<div class="readout"><div>기준선<b id="t5a">-</b></div><div>이웃 따라 퍼뜨리기<b id="t5b">-</b></div><div>사람이 다 단 경우<b id="t5c">-</b></div><div class="bad">틀린 가짜 라벨<b id="t5w">-</b></div></div>
+<div class="cwrap"><canvas id="cv5" aria-label="조건별 라벨 퍼뜨리기 결과 지도"></canvas></div>
+<div class="legend" id="t5leg"></div>
+<p class="msg" id="t5msg">-</p>
+<p class="lim">이 단계의 한계: 여기서는 두 특징(몸높이 비율, 몸길이)만 썼습니다. 몸통 두께 같은 특징을 더하면 로치와 농어가 덜 겹칠 수 있어요. 가정이 맞도록 <b>특징을 고르는 일</b>이 반지도학습의 숨은 절반입니다.</p>
+</div>
+<round no="5" title="라벨 없는 데이터는 많을수록 늘 이득일까?" win="b">
+<cu who="robo" e="e16">많을수록 이득! 종이 늘어도 상관없어요.</cu>
+<cb who="x1" e="e24">종이 겹치거나 처음 라벨이 틀리면 틀린 라벨이 대량으로 생겨.</cb>
+<verdict e="e10">로치를 넣으면 퍼뜨리기는 100마리 중 26마리에 틀린 라벨을 붙이고, 시험은 기준선 25/36에서 26/36으로 1마리 느는 데 그칩니다. 처음 라벨 하나가 틀리면 더 심각해요. 네 종에서 틀린 가짜 라벨이 41마리, 시험은 17/31(55%)로 기준선 26/31보다 <b>나빠집니다.</b> 초파리와 features팀 승리입니다.</verdict>
+</round>
+<div class="quiz"><quiz q="처음 라벨 하나를 잘못 적었을 때 퍼뜨리기 점수가 기준선보다 낮아진 이유는?" ans="c" ok="맞아요. 틀린 씨앗 라벨이 그 무리 전체로 번져, 틀린 가짜 라벨이 41마리나 생겼습니다." no="퍼뜨리기는 처음 라벨을 그대로 믿고 이웃에게 넘깁니다."><o v="a">라벨 없는 물고기가 너무 적어서</o><o v="b">시험용 물고기를 학습에 써서</o><o v="c">틀린 처음 라벨이 무리 전체로 번져서</o></quiz></div>
+</section>
+
+<section class="level" id="duel">
+<h2>대결 — 나눔을 300번 바꿔도 반지도학습이 이길까?</h2>
+<say who="doc" e="e08">지금까지는 한 가지 나눔만 봤어요. 마지막 라운드입니다. 시험용 물고기와 라벨 4마리를 무작위로 300번 다시 뽑아, 방법마다 평균 점수를 냅니다. USER팀은 "반지도학습은 쓸 만하다", 초파리와 features팀은 "가정이 맞을 때만"을 주장했어요.</say>
+<div class="talk">
+<say who="sia" e="e16">300번 평균이면 운이 끼어들 틈이 없어요. 퍼뜨리기가 기준선을 크게 이길 거예요.</say>
+<say who="fly" e="e09">네 종이면 그렇겠지. 로치를 넣은 다섯 종에서도 같은지 함께 돌려 봐.</say>
+<say who="asst" e="e07">"300번 대결 시작"을 누르면 두 조건을 모두 계산해요. 이 페이지 안에서 바로 계산합니다.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 대결</span>300번 다시 뽑기 측정기</h3>
+<p class="how">매번 종마다 4분의 1을 시험용으로, 나머지 중 종마다 1마리만 라벨로 뽑습니다. 막대는 평균 시험 정확도입니다. 자기 학습의 문턱은 0.4로 고정했습니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">다시 뽑는 횟수</span><input type="range" id="duN" min="50" max="300" step="50" value="300"><span class="val" id="duNV">300</span></label>
+<button class="bt primary" id="duRun">300번 대결 시작</button></div>
+<div class="readout"><div>네 종 · 기준선<b id="du4a">-</b></div><div class="good">네 종 · 퍼뜨리기<b id="du4b">-</b></div><div>다섯 종 · 기준선<b id="du5a">-</b></div><div class="bad">다섯 종 · 퍼뜨리기<b id="du5b">-</b></div></div>
+<div class="cwrap"><canvas id="cvD" aria-label="방법별 평균 시험 정확도 막대그래프"></canvas></div>
+<div class="legend"><span><i style="background:#9aa1b2"></i>기준선(라벨 4·5마리)</span><span><i style="background:#7c3aed"></i>자기 학습(문턱 0.4)</span><span><i style="background:#2563eb"></i>이웃 따라 퍼뜨리기</span><span><i style="background:#20222b"></i>사람이 다 단 경우</span></div>
+<p class="msg" id="duMsg">아직 계산하지 않았어요. 버튼을 눌러 주세요.</p>
+</div>
+<round no="6" title="대결: 반지도학습은 쓸 만한가?" win="d">
+<cu who="sia" e="e16">300번 평균으로도 퍼뜨리기가 기준선을 크게 이겨요. 쓸 만해요!</cu>
+<cb who="fly" e="e09">종이 겹치는 다섯 종에서는 거의 차이가 없어. 가정이 맞을 때만이야.</cb>
+<verdict e="e10">네 종에서는 기준선 85%가 퍼뜨리기 97%로 올라, 사람이 다 단 경우(약 100%)에 가깝습니다. 다섯 종에서는 70%가 72%로 조금 오르는 데 그치고, 틀린 가짜 라벨이 평균 28마리 넘게 생깁니다(라벨 없는 100마리 중). 두 팀 주장이 모두 숫자로 맞았어요. 무승부, 0.5점씩입니다.</verdict>
+</round>
+<div class="aicheck"><h4>AI 판단 코너 — AI가 낸 결과, 그대로 믿어도 될까?</h4>
+<p>AI 도우미에게 "라벨 없는 사진 1만 장으로 반지도학습을 돌려 줘"라고 했더니, 이렇게 보고했다고 해 봐요. "가짜 라벨 9,800장을 붙였습니다. 평균 확신도 0.93, 학습 정확도 99%입니다."</p>
+<say who="robo" e="e16">확신도 0.93에 정확도 99%! AI가 그렇다면 바로 현장에 넣어요!</say>
+<say who="doc" e="e09">확인할 것 세 가지. ① 확신도는 모델이 <b>스스로</b> 매긴 점수라 맞았다는 증거가 아니다. ② 학습 정확도 99%는 자기가 붙인 가짜 라벨을 자기가 맞힌 숫자일 수 있다. 사람이 확인한 시험 자료로 잰 점수는 얼마인가? ③ 라벨 있는 것만 쓴 기준선보다 정말 높은가? 5단계처럼 처음 라벨이 틀렸다면, 확신도가 높아도 틀린 채로 확신하는 거예요.</say>
+</div>
+</section>
+
+<section class="level" id="sum">
+<h2>정리 — 반지도학습을 쓸 때 기억할 것</h2>
+<div class="tb"><table>
+<tr><th>방법</th><th>하는 일</th><th>이 페이지 결과(한 나눔)</th><th>조심할 점</th></tr>
+<tr><td>기준선 (라벨만)</td><td>라벨 4마리 중 가장 가까운 한 마리를 따름</td><td>26/31 (84%)</td><td>반드시 먼저 잰다</td></tr>
+<tr><td>예측 전부 붙이기</td><td>87마리에 예측을 한 번에 가짜 라벨로</td><td>26/31, 틀린 라벨 11</td><td>새로 배우는 게 없음</td></tr>
+<tr><td>자기 학습 (문턱 0.4)</td><td>확실한 것만 붙이고 반복</td><td>31/31, 틀린 라벨 0</td><td>문턱은 검증 자료로 고른다</td></tr>
+<tr><td>이웃 따라 퍼뜨리기</td><td>가장 가까운 것부터 한 마리씩</td><td>31/31, 틀린 라벨 0</td><td>무리 가정이 깨지면 틀린 라벨도 퍼짐</td></tr>
+<tr><td>처음 라벨 하나 틀림</td><td>같은 퍼뜨리기</td><td>17/31, 틀린 라벨 41</td><td>처음 라벨은 교차 확인</td></tr>
+</table></div>
+<div class="recap"><b>업무에서 쓸 때 3줄.</b> ① 라벨 있는 것만 쓴 <b>기준선</b>을 먼저 재고, 반지도학습이 그보다 높은지 사람이 확인한 시험 자료로만 잰다. ② 가짜 라벨은 확실한 것부터 조금씩 붙이고, 일부는 사람이 뽑아 검사한다. ③ "가까우면 같은 종"이 맞는 특징인지 그림으로 먼저 본다. 종끼리 겹치면 라벨을 더 다는 편이 낫다.</div>
+<div class="tool"><h3><span class="badge">도구 6</span>내 상황 점검표 — 반지도학습을 써도 될까?</h3>
+<p class="how">내 데이터 상황을 고르면, 이 페이지의 실험 결과를 바탕으로 무엇부터 할지 알려 줍니다.</p>
+<div class="ctrl"><div class="group" id="t6a"><span class="glabel">라벨 있는 데이터</span><button class="bt" data-v="few" aria-pressed="true">종마다 몇 개</button><button class="bt" data-v="many" aria-pressed="false">충분히 많음</button></div>
+<div class="group" id="t6b"><span class="glabel">그림으로 본 무리</span><button class="bt" data-v="sep" aria-pressed="true">종마다 따로 모임</button><button class="bt" data-v="mix" aria-pressed="false">서로 겹침</button></div>
+<div class="group" id="t6c"><span class="glabel">처음 라벨</span><button class="bt" data-v="chk" aria-pressed="true">두 사람이 확인함</button><button class="bt" data-v="one" aria-pressed="false">한 사람이 급히 담</button></div></div>
+<p class="msg" id="t6msg">-</p>
+</div>
+<say who="doc" e="e10">점수를 볼까요? 라운드마다 이긴 팀이 달랐죠. "몽땅 쓰자"도, "의심부터"도 늘 이기지는 못했어요. <b>기준선과 비교해 숫자로 확인한 쪽이 이겼습니다.</b> 이것이 오늘의 진짜 판정입니다.</say>
+</section>
+
+<section class="level" id="outro">
+<h2>아웃트로</h2>
+<say who="robo" e="e15">"몽땅 쓰면 무조건 좋아진다"는 취소할게요… 그래도 퍼뜨리기 라운드는 우리가 이겼어요!</say>
+<say who="x2" e="e16">우리도 문턱 라운드는 반만 맞았지. 숫자를 보면 둘 다 겸손해져.</say>
+<say who="moa" e="e14">처음 라벨 하나 틀린 걸로 41마리가 틀릴 줄은 몰랐어요. 다음부터 씨앗 라벨은 꼭 두 번 볼게요.</say>
+<say who="sia" e="e10">기록 정리했어요. 기준선 84% → 퍼뜨리기 100%(한 나눔), 300번 평균 85% → 97%. 다섯 종은 70% → 72%.</say>
+<say who="x3" e="e13">그럼 다음 질문. 라벨을 딱 몇 개 더 달 수 있다면, 어느 물고기에 다는 게 가장 이득일까?</say>
+<say who="fly" e="e09">좋은 질문이야. 확신도가 제일 낮은 물고기부터 사람에게 물어보는 방법이 있어. 다음에 그걸 겨뤄 보자.</say>
+<say who="asst" e="e12">오늘 실험 도구 여섯 개, 모두 수고하셨어요!</say>
+<say who="doc" e="e08">반지도학습은 "라벨 없는 데이터에서 공짜 점수"가 아니라 "가정이 맞을 때 받는 보너스"예요. 여기서 한 번 쉬어 가도 괜찮아요.</say>
+<div class="sernav"><a href="https://adminmrobo.github.io/Fish_Market_Data_Machine_Learning/">지도학습 물고기 분류</a><a href="https://adminmrobo.github.io/unsupervised_fish_lab/">비지도학습 물고기 연구실</a><a class="now" href="#hero">처음으로 ↑</a></div>
+</section>
+</main>
+<board/>
+
+<pagejs>
+__SSLJS__
+var DATA=__DATA__;
+var KO=['도미','농어','강꼬치고기','빙어','로치'], COL=['#b45309','#2563eb','#0f766e','#db2777','#7c3aed'];
+var F4=DATA.f4, F5=DATA.f5;
+function labC(D){ return D.lab.map(function(i){return D.y[i];}); }
+function trainOf(D){ return D.lab.concat(D.unl); }
+function plotFor(cv, D){ return new LAB.Plot(cv,{x0:12,x1:48,y0:0,y1:70,ratio:0.62,minH:300,maxH:520,xlab:'몸높이 비율(%) →',ylab:'↑ 몸길이(cm)',gx:4,gy:10,pad:{l:40,r:14,t:14,b:32}}); }
+function ring(P,x,y,col,r){ var c=P.ctx; c.save(); c.beginPath(); c.arc(P.X(x),P.Y(y),r,0,7); c.fillStyle=col; c.fill(); c.lineWidth=3; c.strokeStyle='#fff'; c.stroke(); c.lineWidth=1.5; c.strokeStyle='#1d2230'; c.beginPath(); c.arc(P.X(x),P.Y(y),r+2,0,7); c.stroke(); c.restore(); }
+function cross(P,x,y,col,r){ var c=P.ctx,X=P.X(x),Y=P.Y(y); r=r||6; c.save(); c.strokeStyle=col||'#c2410c'; c.lineWidth=2.4; c.beginPath(); c.moveTo(X-r,Y-r); c.lineTo(X+r,Y+r); c.moveTo(X+r,Y-r); c.lineTo(X-r,Y+r); c.stroke(); c.restore(); }
+function sq(P,x,y,col){ var c=P.ctx,X=P.X(x),Y=P.Y(y); c.save(); c.fillStyle=col; c.fillRect(X-4,Y-4,8,8); c.strokeStyle='#fff'; c.lineWidth=1; c.strokeRect(X-4,Y-4,8,8); c.restore(); }
+function hollow(P,x,y,col){ var c=P.ctx; c.save(); c.beginPath(); c.arc(P.X(x),P.Y(y),3.6,0,7); c.strokeStyle=col||'#9aa1b2'; c.lineWidth=1.4; c.stroke(); c.restore(); }
+function dotc(P,x,y,col,r){ var c=P.ctx; c.save(); c.beginPath(); c.arc(P.X(x),P.Y(y),r||4,0,7); c.fillStyle=col; c.fill(); c.restore(); }
+function seg(P,a,b,col,dash,w){ var c=P.ctx; c.save(); c.strokeStyle=col; c.lineWidth=w||1.4; if(dash)c.setLineDash(dash); c.beginPath(); c.moveTo(P.X(a[0]),P.Y(a[1])); c.lineTo(P.X(b[0]),P.Y(b[1])); c.stroke(); c.restore(); }
+function legendHTML(K, extra){ var h=''; for (var k=0;k<K;k++) h+='<span><i style="background:'+COL[k]+'"></i>'+KO[k]+'</span>'; return h+(extra||''); }
+function pctS(ok,n){ return ok+'/'+n+' ('+Math.round(ok/n*100)+'%)'; }
+var redraws=[];
+LAB.onResize(function(){ redraws.forEach(function(f){f();}); });
+
+/* ---------- 도구 1 ---------- */
+(function(){
+  var D=F4, cv=document.getElementById('cv1'), mode='model', res=null, all=false;
+  document.getElementById('t1leg').innerHTML=legendHTML(4,'<span><i style="background:#9aa1b2"></i>라벨 없음</span><span><i style="background:#1d2230;border-radius:0"></i>시험용(네모)</span>');
+  function draw(){
+    var P=plotFor(cv,D); P.clear();
+    D.unl.forEach(function(i){ if (mode==='truth'||all) dotc(P,D.X[i][0],D.X[i][1],COL[D.y[i]],3.6); else hollow(P,D.X[i][0],D.X[i][1]); });
+    if (res) D.te.forEach(function(i){ sq(P,D.X[i][0],D.X[i][1], mode==='truth'?COL[D.y[i]]:'#5d6577'); });
+    if (res) res.miss.forEach(function(i){ cross(P,D.X[i][0],D.X[i][1],'#c2410c',7); });
+    D.lab.forEach(function(i){ ring(P,D.X[i][0],D.X[i][1],COL[D.y[i]],8); });
+  }
+  LAB.seg('t1mode',function(v){ mode=v; draw(); });
+  function run(useAll){
+    all=useAll; var L=useAll?trainOf(D):D.lab; res=SSL.test(D.X,D.y,D.sc,L,L.map(function(i){return D.y[i];}),D.te);
+    document.getElementById('t1n').textContent=L.length+'마리';
+    document.getElementById('t1ok').textContent=res.ok+' / '+res.n; document.getElementById('t1acc').textContent=Math.round(res.ok/res.n*100)+'%';
+    var m=document.getElementById('t1msg');
+    if (useAll){ m.className='msg ok'; m.innerHTML='사람이 91마리 모두에 라벨을 달면 시험 <b>'+pctS(res.ok,res.n)+'</b>. 하지만 87마리를 사람이 다 확인해야 합니다.'; }
+    else { var by={}; res.miss.forEach(function(i){ by[KO[D.y[i]]]=(by[KO[D.y[i]]]||0)+1; });
+      m.className='msg bad'; m.innerHTML='라벨 4마리로는 <b>'+pctS(res.ok,res.n)+'</b>. 틀린 '+res.miss.length+'마리의 실제 종: '+Object.keys(by).map(function(k){return k+' '+by[k]+'마리';}).join(', ')+'. ✕ 표시를 보세요.'; }
+    draw();
+  }
+  document.getElementById('t1sup').onclick=function(){ run(false); };
+  document.getElementById('t1all').onclick=function(){ run(true); };
+  draw(); redraws.push(draw);
+})();
+
+/* ---------- 도구 2 ---------- */
+(function(){
+  var D=F4, cv=document.getElementById('cv2'), cvb=document.getElementById('cv2b'), Lc=labC(D), allRes=null;
+  var confs=D.unl.map(function(i){ return SSL.conf(D.X,D.sc,D.lab,Lc,i); });
+  function show(){
+    var k=+document.getElementById('t2i').value-1, i=D.unl[k], r=confs[k];
+    document.getElementById('t2iV').textContent=k+1;
+    document.getElementById('t2c').textContent=KO[r.c]; document.getElementById('t2d1').textContent=r.d1.toFixed(2); document.getElementById('t2d2').textContent=r.d2.toFixed(2);
+    document.getElementById('t2cf').textContent=r.cf.toFixed(2);
+    var yb=document.getElementById('t2y'); yb.textContent=KO[D.y[i]]+(D.y[i]===r.c?' ✓':' ✕'); yb.style.color=D.y[i]===r.c?'#15803d':'#c2410c';
+    document.getElementById('t2eq').innerHTML='몸높이 비율 '+D.X[i][0]+'%, 몸길이 '+D.X[i][1]+'cm → 확신도 = 1 − '+r.d1.toFixed(2)+' ÷ '+r.d2.toFixed(2)+' = <b>'+r.cf.toFixed(2)+'</b>';
+    var P=plotFor(cv,D); P.clear();
+    D.unl.forEach(function(j){ hollow(P,D.X[j][0],D.X[j][1],'#c9ced8'); });
+    seg(P,D.X[i],D.X[r.near],COL[r.c],null,2.4); seg(P,D.X[i],D.X[r.near2],COL[Lc[D.lab.indexOf(r.near2)]],[6,5],2);
+    D.lab.forEach(function(j){ ring(P,D.X[j][0],D.X[j][1],COL[D.y[j]],8); });
+    var c=P.ctx; c.save(); c.beginPath(); c.arc(P.X(D.X[i][0]),P.Y(D.X[i][1]),7,0,7); c.fillStyle='#fff'; c.fill(); c.lineWidth=3; c.strokeStyle='#1d2230'; c.stroke(); c.restore();
+  }
+  function drawB(){
+    var P=new LAB.Plot(cvb,{x0:0,x1:1,y0:0,y1:1,ratio:0.22,minH:120,maxH:180,xlab:'확신도 →',noYlab:true,gx:0.1,gy:2,pad:{l:14,r:14,t:10,b:30}}); P.clear();
+    if (!allRes) { P.text(0.5,0.5,'버튼을 누르면 87마리를 확신도 순으로 늘어놓습니다','#7a8194','center'); return; }
+    var rows={}; confs.forEach(function(r,k){ var b=Math.floor(r.cf*40); rows[b]=(rows[b]||0)+1; var y=0.12+0.085*(rows[b]-1); dotc(P,(b+0.5)/40, Math.min(0.95,y), r.c===D.y[D.unl[k]]?'#15803d':'#c2410c',3.6); });
+  }
+  document.getElementById('t2i').addEventListener('input',show);
+  document.getElementById('t2low').onclick=function(){ var b=0; confs.forEach(function(r,k){ if (r.cf<confs[b].cf) b=k; }); document.getElementById('t2i').value=b+1; show(); };
+  document.getElementById('t2all').onclick=function(){
+    var st=SSL.selfTrain(D.X,D.y,D.sc,D.lab,D.unl,0); var t=SSL.test(D.X,D.y,D.sc,st.L,st.Lc,D.te); allRes=st;
+    document.getElementById('t2n').textContent=st.added.length+'마리'; document.getElementById('t2w').textContent=st.wrong+'마리'; document.getElementById('t2ok').textContent=pctS(t.ok,t.n);
+    var lowW=0, w=0; confs.forEach(function(r,k){ if (r.c!==D.y[D.unl[k]]){ w++; if (r.cf<0.3) lowW++; } });
+    var m=document.getElementById('t2msg'); m.className='msg bad';
+    m.innerHTML='가짜 라벨 '+st.added.length+'마리 중 <b>'+st.wrong+'마리가 틀렸고</b>, 다시 본 시험은 '+pctS(t.ok,t.n)+'로 기준선과 같습니다. 틀린 '+w+'마리 중 '+lowW+'마리는 확신도가 0.3보다 낮았어요(아래 그래프의 주황 점).';
+    drawB();
+  };
+  show(); drawB(); redraws.push(show); redraws.push(drawB);
+})();
+
+/* ---------- 도구 3 ---------- */
+(function(){
+  var D=F4, cv=document.getElementById('cv3'), cvb=document.getElementById('cv3b'), state, th=0.4;
+  function reset(){ state={L:D.lab.slice(), Lc:labC(D), U:D.unl.slice(), r:0, added:[], done:false}; ui(); }
+  function oneRound(){
+    if (state.done || !state.U.length){ state.done=true; return false; }
+    var add=[]; state.U.forEach(function(i){ var c=SSL.conf(D.X,D.sc,state.L,state.Lc,i); if (c.cf>=th-1e-12) add.push([i,c.c]); });
+    if (!add.length){ state.done=true; return false; }
+    var set={}; add.forEach(function(a){ state.L.push(a[0]); state.Lc.push(a[1]); state.added.push({i:a[0],c:a[1],r:state.r+1}); set[a[0]]=1; });
+    state.U=state.U.filter(function(i){return !set[i];}); state.r++; if (!state.U.length) state.done=true; return true;
+  }
+  function ui(){
+    var w=state.added.filter(function(a){return a.c!==D.y[a.i];}).length;
+    document.getElementById('t3r').textContent=state.r; document.getElementById('t3n').textContent=state.added.length; document.getElementById('t3w').textContent=w; document.getElementById('t3l').textContent=state.U.length;
+    var t=SSL.test(D.X,D.y,D.sc,state.L,state.Lc,D.te); document.getElementById('t3ok').textContent=pctS(t.ok,t.n);
+    var m=document.getElementById('t3msg');
+    if (state.done){ m.className='msg '+(t.ok>=30?'ok':'bad'); m.innerHTML='문턱 '+th.toFixed(2)+': '+state.r+'회차에서 멈춤. 가짜 라벨 '+state.added.length+'마리(틀린 것 '+w+'), 남은 물고기 '+state.U.length+'마리, 시험 <b>'+pctS(t.ok,t.n)+'</b>.'+(state.U.length?' 남은 물고기는 끝까지 문턱을 넘지 못했어요.':''); }
+    else if (state.r){ m.className='msg'; m.innerHTML=state.r+'회차 끝. 새로 붙은 라벨 덕분에 남은 물고기의 확신도가 다시 계산됩니다. 계속 눌러 보세요.'; }
+    else { m.className='msg'; m.textContent='"끝까지"를 눌러 보세요.'; }
+    draw();
+  }
+  function draw(){
+    var P=plotFor(cv,D); P.clear();
+    state.U.forEach(function(i){ hollow(P,D.X[i][0],D.X[i][1]); });
+    state.added.forEach(function(a){ dotc(P,D.X[a.i][0],D.X[a.i][1],COL[a.c],4.2); if (a.c!==D.y[a.i]) cross(P,D.X[a.i][0],D.X[a.i][1],'#c2410c',6); });
+    D.lab.forEach(function(j){ ring(P,D.X[j][0],D.X[j][1],COL[D.y[j]],8); });
+  }
+  var curve=null;
+  function drawB(){
+    if (!curve){ curve=[]; for (var k=0;k<=18;k++){ var t=k*0.05, s=SSL.selfTrain(D.X,D.y,D.sc,D.lab,D.unl,t), e=SSL.test(D.X,D.y,D.sc,s.L,s.Lc,D.te); curve.push([t,e.ok/e.n*100,s.wrong,s.left.length]); } }
+    var P=new LAB.Plot(cvb,{x0:0,x1:0.9,y0:0,y1:100,ratio:0.36,minH:190,maxH:300,xlab:'확신 문턱 t →',ylab:'정확도(%) · 마릿수',gx:0.1,gy:20}); P.clear();
+    P.line(curve.map(function(r){return [r[0],r[3]];}),'#9aa1b2',2,[5,4]);
+    P.line(curve.map(function(r){return [r[0],r[2]];}),'#c2410c',2.2);
+    P.line(curve.map(function(r){return [r[0],r[1]];}),'#2563eb',2.8);
+    P.vline(th,'#1d2230',[3,3],'지금 t = '+th.toFixed(2));
+  }
+  LAB.bindRange('t3t',function(v){ th=v; reset(); drawB(); },function(v){return (+v).toFixed(2);});
+  document.getElementById('t3step').onclick=function(){ oneRound(); ui(); };
+  document.getElementById('t3run').onclick=function(){ while(oneRound()){} state.done=true; ui(); };
+  document.getElementById('t3reset').onclick=reset;
+  reset(); drawB(); redraws.push(draw); redraws.push(drawB);
+})();
+
+/* ---------- 도구 4 ---------- */
+(function(){
+  var D=F4, cv=document.getElementById('cv4'), sp=SSL.spread(D.X,D.y,D.sc,D.lab,D.unl), k=0, timer=null;
+  var fin=SSL.test(D.X,D.y,D.sc,sp.L,sp.Lc,D.te);
+  function draw(){
+    var P=plotFor(cv,D); P.clear(), got={};
+    for (var s=0;s<k;s++){ var o=sp.order[s]; got[o.i]=1; seg(P,D.X[o.src],D.X[o.i],COL[o.c],null,1.2); }
+    D.unl.forEach(function(i){ if (!got[i]) hollow(P,D.X[i][0],D.X[i][1]); });
+    for (s=0;s<k;s++){ o=sp.order[s]; dotc(P,D.X[o.i][0],D.X[o.i][1],COL[o.c],4.2); if (o.c!==D.y[o.i]) cross(P,D.X[o.i][0],D.X[o.i][1]); }
+    if (k>0){ o=sp.order[k-1]; var c=P.ctx; c.save(); c.beginPath(); c.arc(P.X(D.X[o.i][0]),P.Y(D.X[o.i][1]),9,0,7); c.strokeStyle='#1d2230'; c.lineWidth=2; c.stroke(); c.restore(); }
+    D.lab.forEach(function(j){ ring(P,D.X[j][0],D.X[j][1],COL[D.y[j]],8); });
+    var w=0; for (s=0;s<k;s++) if (sp.order[s].c!==D.y[sp.order[s].i]) w++;
+    document.getElementById('t4n').textContent=k+' / '+sp.order.length; document.getElementById('t4w').textContent=w;
+    document.getElementById('t4d').textContent=k?sp.order[k-1].d.toFixed(2):'-';
+    document.getElementById('t4ok').textContent=k===sp.order.length?pctS(fin.ok,fin.n):'-';
+    document.getElementById('t4k').value=k; document.getElementById('t4kV').textContent=k;
+    if (k===sp.order.length){ var mx=0,mi=0; sp.order.forEach(function(o,s){ if (o.d>mx){mx=o.d;mi=s;} });
+      var m=document.getElementById('t4msg'); m.className='msg ok'; m.innerHTML='끝! 87마리 중 틀린 라벨 '+w+'마리, 시험 <b>'+pctS(fin.ok,fin.n)+'</b>. 가장 먼 걸음은 '+(mi+1)+'번째(거리 '+mx.toFixed(2)+')로, 무리 사이 빈 곳을 건너는 순간이었어요.'; }
+  }
+  function stop(){ if (timer){ clearInterval(timer); timer=null; document.getElementById('t4play').textContent='재생'; } }
+  document.getElementById('t4play').onclick=function(){
+    if (timer){ stop(); return; }
+    if (k>=sp.order.length) k=0;
+    if (LAB.reduced){ k=Math.min(sp.order.length,k+10); draw(); return; }
+    document.getElementById('t4play').textContent='멈춤';
+    timer=setInterval(function(){ k++; draw(); if (k>=sp.order.length) stop(); },90);
+  };
+  document.getElementById('t4step').onclick=function(){ stop(); if (k<sp.order.length) k++; draw(); };
+  document.getElementById('t4end').onclick=function(){ stop(); k=sp.order.length; draw(); };
+  document.getElementById('t4reset').onclick=function(){ stop(); k=0; draw(); var m=document.getElementById('t4msg'); m.className='msg'; m.textContent='재생을 눌러 보세요.'; };
+  document.getElementById('t4k').addEventListener('input',function(e){ stop(); k=+e.target.value; draw(); });
+  draw(); redraws.push(draw);
+})();
+
+/* ---------- 도구 5 ---------- */
+(function(){
+  var cv=document.getElementById('cv5'), set='f4', bad='ok';
+  function run(){
+    var D=DATA[set], K=D.sp.length, seeds=labC(D);
+    if (bad==='bad'){ seeds=seeds.slice(); seeds[1]=0; }
+    var sup=SSL.test(D.X,D.y,D.sc,D.lab,seeds,D.te), sp=SSL.spread(D.X,D.y,D.sc,D.lab,D.unl,seeds), spT=SSL.test(D.X,D.y,D.sc,sp.L,sp.Lc,D.te);
+    var tr=trainOf(D), all=SSL.test(D.X,D.y,D.sc,tr,tr.map(function(i){return D.y[i];}),D.te);
+    document.getElementById('t5a').textContent=pctS(sup.ok,sup.n); document.getElementById('t5b').textContent=pctS(spT.ok,spT.n); document.getElementById('t5c').textContent=pctS(all.ok,all.n);
+    document.getElementById('t5w').textContent=sp.wrong+' / '+D.unl.length;
+    document.getElementById('t5leg').innerHTML=legendHTML(K,'<span>✕ 틀린 가짜 라벨</span>');
+    var P=plotFor(cv,D); P.clear();
+    sp.order.forEach(function(o){ dotc(P,D.X[o.i][0],D.X[o.i][1],COL[o.c],4.2); if (o.c!==D.y[o.i]) cross(P,D.X[o.i][0],D.X[o.i][1]); });
+    D.lab.forEach(function(j,q){ ring(P,D.X[j][0],D.X[j][1],COL[seeds[q]],8); if (seeds[q]!==D.y[j]) cross(P,D.X[j][0],D.X[j][1],'#1d2230',11); });
+    var m=document.getElementById('t5msg'), gain=spT.ok-sup.ok;
+    m.className='msg '+(gain>=3?'ok':'bad');
+    m.innerHTML='퍼뜨리기 − 기준선 = <b>'+(gain>=0?'+':'')+gain+'마리</b>. 틀린 가짜 라벨 '+sp.wrong+'마리('+Math.round(sp.wrong/D.unl.length*100)+'%). '+
+      (bad==='bad'?'잘못 적힌 처음 라벨(검은 ✕ 원)의 색이 그 무리 전체로 번졌어요.':set==='f5'?'로치(보라)와 농어(파랑)가 섞인 자리에서 색이 엉뚱하게 번졌어요.':'가정이 맞으니 퍼뜨리기가 사람이 다 단 경우를 따라잡았어요.');
+  }
+  LAB.seg('t5set',function(v){ set=v; run(); }); LAB.seg('t5bad',function(v){ bad=v; run(); });
+  run(); redraws.push(run);
+})();
+
+/* ---------- 대결 ---------- */
+(function(){
+  var cv=document.getElementById('cvD'), R=null;
+  function draw(){
+    var P=new LAB.Plot(cv,{x0:0,x1:8,y0:0,y1:118,ratio:0.42,minH:220,maxH:340,noXlab:true,ylab:'평균 시험 정확도(%)',gx:100,gy:20}); P.clear();
+    if (!R){ P.text(4,50,'버튼을 누르면 계산합니다','#7a8194','center'); return; }
+    var vals=[R.f4.sup,R.f4.st,R.f4.sp,R.f4.all,R.f5.sup,R.f5.st,R.f5.sp,R.f5.all].map(function(v){return v*100;});
+    P.bars(vals,['#9aa1b2','#7c3aed','#2563eb','#20222b'],['기준선','자기 학습','퍼뜨리기','다 단 경우','기준선','자기 학습','퍼뜨리기','다 단 경우']);
+    vals.forEach(function(v,i){ P.text(i+0.5,v+3,Math.round(v)+'%','#1d2230','center',12); });
+    P.text(2,109,'네 종','#5d6577','center',13); P.text(6,109,'로치를 넣은 다섯 종','#5d6577','center',13); P.vline(4,'#cfd5e2');
+  }
+  LAB.bindRange('duN',function(v){ document.getElementById('duRun').textContent=v+'번 대결 시작'; });
+  document.getElementById('duRun').onclick=function(){
+    var N=+document.getElementById('duN').value; var m=document.getElementById('duMsg'); m.className='msg'; m.textContent='계산 중…';
+    setTimeout(function(){
+      R={f4:SSL.many(F4,N,7,0.4), f5:SSL.many(F5,N,7,0.4)};
+      function p(v){return Math.round(v*100)+'%';}
+      document.getElementById('du4a').textContent=p(R.f4.sup); document.getElementById('du4b').textContent=p(R.f4.sp);
+      document.getElementById('du5a').textContent=p(R.f5.sup); document.getElementById('du5b').textContent=p(R.f5.sp);
+      m.className='msg ok'; m.innerHTML=N+'번 평균 — 네 종: 기준선 '+p(R.f4.sup)+' → 자기 학습 '+p(R.f4.st)+' → 퍼뜨리기 <b>'+p(R.f4.sp)+'</b> (사람이 다 단 경우 '+p(R.f4.all)+', 틀린 가짜 라벨 평균 '+R.f4.spw.toFixed(1)+'마리). 다섯 종: 기준선 '+p(R.f5.sup)+' → 퍼뜨리기 <b>'+p(R.f5.sp)+'</b> (사람이 다 단 경우 '+p(R.f5.all)+', 틀린 가짜 라벨 평균 '+R.f5.spw.toFixed(1)+'마리 / '+Math.round(R.f5.unl)+'마리).';
+      draw();
+    },30);
+  };
+  draw(); redraws.push(draw);
+})();
+
+/* ---------- 도구 6 ---------- */
+(function(){
+  var a='few', b='sep', c='chk';
+  function say(){
+    var m=document.getElementById('t6msg'), t;
+    if (c==='one'){ m.className='msg bad'; t='<b>처음 라벨부터 다시 확인하세요.</b> 5단계에서 처음 라벨 하나가 틀리자 틀린 가짜 라벨이 41마리 생기고 점수가 기준선보다 낮아졌어요(26/31 → 17/31).'; }
+    else if (a==='many'){ m.className='msg'; t='<b>먼저 라벨 있는 데이터만으로 학습해 보세요.</b> 라벨이 충분하면 반지도학습의 이득이 작습니다. 사람이 다 단 경우가 이미 높은 점수(약 100%)였던 것처럼요.'; }
+    else if (b==='mix'){ m.className='msg bad'; t='<b>라벨을 조금 더 달거나 특징을 바꿔 보세요.</b> 로치를 넣은 다섯 종에서 퍼뜨리기는 300번 평균 70% → 72%로 조금만 올랐고, 틀린 가짜 라벨이 4마리 중 1마리꼴이었어요.'; }
+    else { m.className='msg ok'; t='<b>반지도학습을 써 볼 만해요.</b> 네 종 실험처럼 라벨 4마리로도 300번 평균 85% → 97%까지 올랐어요. 기준선과 비교하고, 가짜 라벨 일부는 사람이 뽑아 검사하세요.'; }
+    m.innerHTML=t;
+  }
+  LAB.seg('t6a',function(v){a=v;say();}); LAB.seg('t6b',function(v){b=v;say();}); LAB.seg('t6c',function(v){c=v;say();});
+  say();
+})();
+</pagejs>
